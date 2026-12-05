@@ -1,0 +1,15 @@
+rules_version = '2';
+
+// Paste these into Firebase console → Firestore Database → Rules → Publish.
+//
+// Anyone who opens the site can read and edit the trip (no sign-in), but only
+// the four documents the site uses, and nothing else in your database.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /travel-itinerary/{docId} {
+      allow read: if docId in ['trip', 'flights', 'weatherLocation', 'notes'];
+      allow write: if docId in ['trip', 'flights', 'weatherLocation', 'notes']
+                   && request.resource.data.keys().hasOnly(['value']);
+    }
+  }
+}

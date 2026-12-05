@@ -32,7 +32,7 @@ h3 {
 }
 
 .container {
-  max-width: 900px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 16px;
 }
@@ -55,12 +55,21 @@ h3 {
   width: 100%;
 }
 .header h1 {
-  font-size: 2.4rem;
+  font-size: 4rem;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 .overview {
   padding: 32px 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.overview-actions {
+  display: flex;
+  gap: 8px;
 }
 .overview h2 {
   font-size: 1.8rem;
@@ -69,8 +78,10 @@ h3 {
 
 .days {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 16px;
-  padding-bottom: 48px;
+  padding-bottom: 24px;
 }
 
 .day-card {
@@ -104,4 +115,481 @@ h3 {
   color: var(--accent);
   min-width: 48px;
   font-variant-numeric: tabular-nums;
+}
+
+/* Layout: flights on the left, itinerary in the middle, map + weather on the right */
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+.main-content {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.side-panel {
+  position: sticky;
+  padding: 16px 16px;
+  display: grid;
+  gap: 16px;
+}
+@media (max-width: 1100px) {
+  .layout {
+    grid-template-columns: 280px 1fr;
+  }
+  .side-panel-right {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    padding: 16px 16px;
+    position: static;
+  }
+}
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .side-panel {
+    position: static;
+  }
+  .side-panel-right {
+    grid-template-columns: 1fr;
+  }
+  .days {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-card {
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  border-radius: 12px 12px 12px 12px;
+  padding: 16px;
+}
+.panel-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.panel-card-header h3 {
+  font-size: 1.1rem;
+}
+
+.flight-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.flight-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.flight-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.flight-title {
+  font-weight: 600;
+}
+
+.panel-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.panel-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.panel-form input,
+.panel-form select {
+  font: inherit;
+  color: var(--text);
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-width: 0;
+}
+.panel-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.panel-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn:hover {
+  border-color: var(--accent);
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn-small {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+}
+.btn-ghost {
+  border-color: transparent;
+  color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btn-remove {
+  color: #b91c1c;
+  border-color: transparent;
+  background: transparent;
+}
+.btn-remove:hover {
+  border-color: #b91c1c;
+}
+
+/* Right-hand widgets: map and weather */
+/* Desktop only: the itinerary gap already separates it from the middle column.
+   (On tablet/phone the media queries above give it padding on both sides.) */
+@media (min-width: 1101px) {
+  .side-panel-right {
+    padding-left: 0;
+  }
+}
+.widget-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.widget-card .panel-card-header {
+  gap: 8px;
+}
+.trip-map {
+  height: 280px;
+  border-radius: 8px;
+  z-index: 0;
+}
+.widget-note {
+  margin-top: 8px;
+  font-size: 0.8rem;
+}
+.widget-note a {
+  color: var(--accent);
+}
+
+.weather-location {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+.weather-location-edit {
+  margin-bottom: 12px;
+}
+.location-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.location-results button {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.location-results button:hover {
+  border-color: var(--accent);
+}
+.weather-now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.weather-icon {
+  font-size: 2.4rem;
+}
+.weather-temp {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+.weather-days {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.weather-days li {
+  display: grid;
+  grid-template-columns: 3em 2em 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+/* Add activity form */
+.add-activity {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.add-activity-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .add-activity-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Edit mode on day cards */
+.day-card.editing {
+  border-color: var(--accent);
+}
+.day-edit-header {
+  width: 100%;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 0;
+}
+.activity-edit {
+  display: grid;
+  grid-template-columns: minmax(0, 8em) 1fr auto;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.activity-edit:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.activity-edit .btn-remove {
+  grid-column: 3;
+  grid-row: 1;
+}
+.activity-edit-fields {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.activity-edit-fields input,
+.people-add input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Shared-trip sync messages */
+.sync-note {
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+.sync-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+/* Who's going + Google Maps links */
+.span-all {
+  grid-column: 1 / -1;
+}
+.field {
+  display: grid;
+  gap: 4px;
+}
+.field-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.link-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.link-hint-ok {
+  color: var(--accent);
+}
+.place-link {
+  color: inherit;
+  text-decoration: none;
+}
+.place-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.people-picker {
+  display: grid;
+  gap: 6px;
+}
+.people-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.people-going {
+  margin-top: 4px;
+}
+.chip {
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.chip-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.chip-static {
+  cursor: default;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+.people-add {
+  display: flex;
+  gap: 6px;
+}
+.people-add input {
+  flex: 1;
+}
+
+/* Weather badge on each day card */
+.day-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.day-weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  white-space: nowrap;
+}
+.day-weather-empty {
+  color: var(--muted);
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+/* Shared notes under the day cards */
+.notes-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 48px;
+}
+.notes-text {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  resize: vertical;
+  min-height: 140px;
+  margin-bottom: 10px;
+}
+.notes-text:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.notes-status {
+  font-size: 0.8rem;
+}
+.notes-warning {
+  font-size: 0.8rem;
+  color: #b45309;
+  margin-bottom: 10px;
+}
+.notes-error {
+  color: #b91c1c;
+}
+
+/* Note topic tabs */
+.notes-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.notes-tab {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.notes-tab:hover {
+  color: var(--text);
+}
+.notes-tab-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.notes-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f59e0b;
 }

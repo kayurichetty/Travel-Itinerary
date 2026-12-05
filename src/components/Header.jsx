@@ -1,4 +1,4 @@
-const banner = `${import.meta.env.BASE_URL}header-banner.jpg`
+const banner = `${import.meta.env.BASE_URL}header-banner.jpg`;
 
 export default function Header() {
   return (
@@ -9,8 +9,8 @@ export default function Header() {
       }}
     >
       <div className="container">
-        <h1>✈️ Travel Itinerary</h1>
+        <h1>Chetty Trip to Mauritius</h1>
       </div>
     </header>
-  )
+  );
 }

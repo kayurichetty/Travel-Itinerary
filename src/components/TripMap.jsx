@@ -8,17 +8,29 @@ import { formatDate } from '../utils/formatDate.js'
 const SE_MAURITIUS = [-20.4, 57.66]
 const START_ZOOM = 10
 
-export default function TripMap({ trip }) {
-  // Every activity that has a location, with its day for the popup.
-  const stops = useMemo(
-    () =>
-      trip.days.flatMap((day, i) =>
-        day.activities
-          .filter((a) => a.location || (a.lat != null && a.lng != null))
-          .map((a) => ({ ...a, dayNumber: i + 1, date: day.date }))
-      ),
-    [trip]
-  )
+export default function TripMap({ trip, hotel }) {
+  // The hotel (if set) plus every activity that has a location.
+  const stops = useMemo(() => {
+    const activities = trip.days.flatMap((day, i) =>
+      day.activities
+        .filter((a) => a.location || (a.lat != null && a.lng != null))
+        .map((a) => ({ ...a, dayNumber: i + 1, date: day.date }))
+    )
+    const hotelPlace = hotel?.location || hotel?.name
+    if (!hotelPlace && hotel?.lat == null) return activities
+    return [
+      {
+        isHotel: true,
+        name: hotel.name || 'Hotel',
+        location: hotelPlace,
+        lat: hotel.lat,
+        lng: hotel.lng,
+        mapLink: hotel.mapLink,
+        website: hotel.website,
+      },
+      ...activities,
+    ]
+  }, [trip, hotel])
 
   const [coords, setCoords] = useState({})
 
@@ -67,7 +79,41 @@ export default function TripMap({ trip }) {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        {placed.map((stop, i) => (
+        {placed.map((stop, i) =>
+          stop.isHotel ? (
+            <CircleMarker
+              key="hotel"
+              center={[stop.point.lat, stop.point.lng]}
+              radius={10}
+              pathOptions={{ color: '#fff', weight: 3, fillColor: '#ea580c', fillOpacity: 1 }}
+            >
+              <Popup>
+                <strong>🏨 {stop.name}</strong>
+                {stop.location && stop.location !== stop.name && (
+                  <>
+                    <br />
+                    {stop.location}
+                  </>
+                )}
+                {stop.website && (
+                  <>
+                    <br />
+                    <a href={stop.website} target="_blank" rel="noopener noreferrer">
+                      Hotel website ↗
+                    </a>
+                  </>
+                )}
+                {stop.mapLink && (
+                  <>
+                    <br />
+                    <a href={stop.mapLink} target="_blank" rel="noopener noreferrer">
+                      Open in Google Maps ↗
+                    </a>
+                  </>
+                )}
+              </Popup>
+            </CircleMarker>
+          ) : (
           <CircleMarker
             key={i}
             center={[stop.point.lat, stop.point.lng]}
@@ -101,7 +147,8 @@ export default function TripMap({ trip }) {
               )}
             </Popup>
           </CircleMarker>
-        ))}
+          )
+        )}
       </MapContainer>
       <p className="muted widget-note">
         {pending > 0

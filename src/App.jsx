@@ -4,6 +4,7 @@ import TripOverview from './components/TripOverview.jsx'
 import AddActivityForm from './components/AddActivityForm.jsx'
 import DayCard from './components/DayCard.jsx'
 import FlightDates from './components/FlightDates.jsx'
+import HotelCard, { EMPTY_HOTEL } from './components/HotelCard.jsx'
 import TripMap from './components/TripMap.jsx'
 import Weather from './components/Weather.jsx'
 import Notes from './components/Notes.jsx'
@@ -19,6 +20,7 @@ export default function App() {
   // One weather place for both the Weather widget and the day-card badges
   const [weatherLocation, setWeatherLocation] = useSharedState('weatherLocation', DEFAULT_LOCATION)
   const dailyWeather = useDailyWeather(weatherLocation)
+  const [hotel, setHotel, hotelStatus] = useSharedState('hotel', EMPTY_HOTEL)
   const [adding, setAdding] = useState(false)
   const [editing, setEditing] = useState(false)
 
@@ -64,6 +66,7 @@ export default function App() {
       <div className="layout">
         <aside className="side-panel">
           <FlightDates />
+          <HotelCard hotel={hotel} setHotel={setHotel} status={hotelStatus} />
         </aside>
         <main className="main-content">
           <TripOverview trip={trip}>
@@ -121,7 +124,7 @@ export default function App() {
           <Notes />
         </main>
         <aside className="side-panel side-panel-right">
-          <TripMap trip={trip} />
+          <TripMap trip={trip} hotel={hotel} />
           <Weather location={weatherLocation} setLocation={setWeatherLocation} />
         </aside>
       </div>

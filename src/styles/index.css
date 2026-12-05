@@ -593,3 +593,22 @@ h3 {
   border-radius: 50%;
   background: #f59e0b;
 }
+
+/* Hotel card */
+.hotel-details {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.hotel-link {
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.hotel-link:hover {
+  text-decoration: underline;
+}
+.hotel-error {
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}

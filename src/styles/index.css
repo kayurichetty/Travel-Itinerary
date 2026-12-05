@@ -1,0 +1,45 @@
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #0f766e;
+  --border: #e2e8f0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+.header { background: var(--accent); color: #fff; padding: 16px 0; }
+.header h1 { font-size: 1.4rem; }
+
+.overview { padding: 32px 0 16px; }
+.overview h2 { font-size: 1.8rem; margin-bottom: 4px; }
+
+.days { display: grid; gap: 16px; padding-bottom: 48px; }
+
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+.day-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.activities { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.activity { display: flex; gap: 16px; }
+.time { font-weight: 600; color: var(--accent); min-width: 48px; font-variant-numeric: tabular-nums; }
